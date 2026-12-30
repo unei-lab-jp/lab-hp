@@ -184,6 +184,11 @@
   }
   .filter button[aria-pressed="true"]{background:var(--brand-deep);border-color:var(--brand-deep);color:#fff}
   .articles{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .note-latest{margin-top:32px}
+  .note-latest h3{font-size:16px;font-weight:900;margin:0 0 12px}
+  .note-latest ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .note-latest a{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;font-weight:700}
+  .note-latest a:hover{border-color:var(--aqua)}
   .article{
     display:flex;flex-direction:column;gap:8px;text-decoration:none;
     background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
@@ -448,11 +453,11 @@
       <span><b>介護・福祉運営ラボ</b><small>KAIGO &amp; FUKUSHI OPERATIONS LAB</small></span>
     </a>
     <nav class="main" aria-label="ページ内メニュー">
-      <a href="#weekly">今週の更新</a>
-      <a href="#axes">5つの軸</a>
-      <a href="#self-check">セルフ点検</a>
-      <a href="#schedule">制度スケジュール</a>
+      <a href="#anosono">ANOSONO</a>
       <a href="#series">管理者の基本</a>
+      <a href="#axes">5つの軸</a>
+      <a href="#schedule">制度スケジュール</a>
+      <a href="#self-check">セルフ点検</a>
       <a href="#profile">書き手</a>
       <a class="btn btn-primary btn-sm" href="https://note.com/kaigofukushi_lab" target="_blank" rel="noopener">noteで読む</a>
     </nav>
@@ -504,158 +509,16 @@
   <!-- mobile only: section tabs / table-of-contents jump -->
   <nav class="mobile-tabs" aria-label="ページの目次">
     <div class="wrap mobile-tabs-in">
-      <button type="button" data-panel="weekly" aria-pressed="true">今週の更新</button>
-      <button type="button" data-panel="anosono" aria-pressed="false">ANOSONO</button>
-      <button type="button" data-panel="axes" aria-pressed="false">5つの軸</button>
-      <button type="button" data-panel="self-check" aria-pressed="false"><span class="dot" style="background:var(--aqua-deep)"></span>セルフ点検</button>
-      <button type="button" data-panel="schedule" aria-pressed="false">スケジュール</button>
+      <button type="button" data-panel="anosono" aria-pressed="true">ANOSONO</button>
+      <button type="button" data-panel="note" aria-pressed="false">記事（note）</button>
       <button type="button" data-panel="series" aria-pressed="false">基本シリーズ</button>
+      <button type="button" data-panel="axes" aria-pressed="false">5つの軸</button>
+      <button type="button" data-panel="schedule" aria-pressed="false">スケジュール</button>
+      <button type="button" data-panel="self-check" aria-pressed="false"><span class="dot" style="background:var(--aqua-deep)"></span>セルフ点検</button>
       <button type="button" data-panel="profile" aria-pressed="false">書き手</button>
       <button type="button" data-panel="faq" aria-pressed="false">FAQ</button>
     </div>
   </nav>
-
-  <!-- weekly -->
-  <section id="weekly" style="padding-top:24px">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-tag">THIS WEEK</p>
-        <h2 class="serif">今週の更新</h2>
-        <p>週3本、曜日ごとに役割を分けて公開しています。月曜と水曜は業態ごとの「管理者の基本」、金曜夜は制度の動きを「やること」に置き換えるニュース枠です。</p>
-      </div>
-      <div class="weekly">
-        <a class="week-card" href="https://note.com/kaigofukushi_lab/n/n450d3dd0f265" target="_blank" rel="noopener">
-          <span class="day"><span class="dot b"></span>月曜｜管理者の基本・介護編</span>
-          <h3>通所介護編⑥ 事故報告の書き方と初動</h3>
-          <p>事故が起きた時、最初の対応と報告書の書き方がその後を左右します。連絡の順番、記録に残すこと、再発防止までの流れを整理しています。</p>
-          <span class="read">noteで読む →</span>
-        </a>
-        <a class="week-card" href="https://note.com/kaigofukushi_lab/n/nc9366910032a" target="_blank" rel="noopener">
-          <span class="day"><span class="dot g"></span>水曜｜管理者の基本・障がい編</span>
-          <h3>グループホーム編④ 加算の届出と算定</h3>
-          <p>夜間の体制が、そのまま単位数になります。夜勤・宿直の体制と加算の要件・届出、算定を続けるための記録と月ごとの確認を整理しています。</p>
-          <span class="read">noteで読む →</span>
-        </a>
-        <a class="week-card" href="#schedule">
-          <span class="day"><span class="dot o"></span>金曜夜｜制度系ニュース</span>
-          <h3>令和9年度改定、審議から施行まで</h3>
-          <p>どこまで確定し、決定はいつ頃か。審議から法改正・施行までの全体像と「今ココ」を、下のスケジュール図に常設しています。金曜夜の記事とあわせてご覧ください。</p>
-          <span class="read">スケジュール図を見る →</span>
-        </a>
-      </div>
-
-      <div class="filter" role="group" aria-label="公開中の記事の絞り込み">
-        <button type="button" data-filter="all" aria-pressed="true">公開中の記事：すべて（17本）</button>
-        <button type="button" data-filter="basic" aria-pressed="false">管理者の基本</button>
-        <button type="button" data-filter="translate" aria-pressed="false">制度翻訳</button>
-        <button type="button" data-filter="family" aria-pressed="false">家族向け</button>
-      </div>
-      <div class="articles">
-        <a class="article" data-cat="guide" href="https://note.com/kaigofukushi_lab/n/nba627364cfba" target="_blank" rel="noopener">
-          <div class="meta"><span class="tag plain">固定表示中</span><span class="tag plain">ラボの読み方</span></div>
-          <h3>介護・福祉運営ラボの読み方｜週3本の更新と、記事の探し方</h3>
-          <p>週3本の更新の曜日ごとの役割と、記事の探し方をまとめた案内記事です。初めての方は、まずこちらからどうぞ。</p>
-          <span class="read">noteで読む →</span>
-        </a>
-        <a class="article" data-cat="audio" href="https://note.com/kaigofukushi_lab/n/nb2079d628397" target="_blank" rel="noopener">
-          <div class="meta"><span class="tag blue">介護保険</span><span class="tag plain">音声まとめ</span></div>
-          <h3>【音声まとめ】管理者の基本｜通所介護編（フル音声版）</h3>
-          <p>「管理者の基本」シリーズの全文読み上げ音声（フル音声版）をまとめた記事です。第1弾として通所介護編①の音声を掲載しています。今後、できた回から順に追加していきます。</p>
-          <span class="read">noteで読む →</span>
-        </a>
-        <a class="article" data-cat="basic" href="https://note.com/kaigofukushi_lab/n/n450d3dd0f265" target="_blank" rel="noopener">
-          <div class="meta"><span class="tag blue">介護保険</span><span class="tag plain">管理者の基本 通所介護編⑥</span></div>
-          <h3>事故報告の書き方と初動</h3>
-          <p>事故が起きた時、最初の対応と報告書の書き方がその後を左右します。連絡の順番、記録に残すこと、再発防止までの流れを整理しています。</p>
-          <span class="read">noteで読む →</span>
-        </a>
-        <a class="article" data-cat="basic" href="https://note.com/kaigofukushi_lab/n/n975a5dc0cfbc" target="_blank" rel="noopener">
-          <div class="meta"><span class="tag blue">介護保険</span><span class="tag plain">管理者の基本 通所介護編⑤</span></div>
-          <h3>実地指導の書類</h3>
-          <p>実地指導で確認される書類を、日頃の記録からどうそろえていくか。直前に慌てることのないよう、平常時の整え方を整理しています。</p>
-          <span class="read">noteで読む →</span>
-        </a>
-        <a class="article" data-cat="basic" href="https://note.com/kaigofukushi_lab/n/nd2afd5962ace" target="_blank" rel="noopener">
-          <div class="meta"><span class="tag green">障がい福祉</span><span class="tag plain">管理者の基本 GH編⑤</span></div>
-          <h3>実地指導の書類</h3>
-          <p>実地指導で確認される書類を、日頃の記録からどうそろえていくか。直前に慌てることのないよう、平常時の整え方を整理しています。</p>
-          <span class="read">noteで読む →</span>
-        </a>
-        <a class="article" data-cat="translate" href="https://note.com/kaigofukushi_lab/n/n4fed096d4e95" target="_blank" rel="noopener">
-          <div class="meta"><span class="tag orange">制度系ニュース</span></div>
-          <h3>介護も障がいも「委員会・指針・研修」が増える ― 運営基準案で現場はどう変わるか</h3>
-          <p>介護保険と障がい福祉の両方で、委員会の設置や指針の整備、研修の実施が進む運営基準案。現場の仕事がどう増え、どう変わるかを整理しています。</p>
-          <span class="read">noteで読む →</span>
-        </a>
-        <a class="article" data-cat="family" href="https://note.com/kaigofukushi_lab/n/n27f7d5d5f698" target="_blank" rel="noopener">
-          <div class="meta"><span class="tag plain">家族向け</span><span class="tag plain">家族のための介護ノート</span></div>
-          <h3>帰省した時に確認したい親の様子チェック</h3>
-          <p>久しぶりに帰省した時、親の様子のどこを見れば変化に気づけるか。確認したいポイントと、気になった時の相談先の目安をまとめています。</p>
-          <span class="read">noteで読む →</span>
-        </a>
-        <a class="article" data-cat="basic" href="https://note.com/kaigofukushi_lab/n/nc9366910032a" target="_blank" rel="noopener">
-          <div class="meta"><span class="tag green">障がい福祉</span><span class="tag plain">管理者の基本 GH編④</span></div>
-          <h3>加算の届出と算定</h3>
-          <p>夜間の体制が、そのまま単位数になります。夜勤・宿直の体制と加算の要件・届出、算定を続けるための記録と確認をまとめています。</p>
-          <span class="read">noteで読む →</span>
-        </a>
-        <a class="article" data-cat="basic" href="https://note.com/kaigofukushi_lab/n/n1476f3563be6" target="_blank" rel="noopener">
-          <div class="meta"><span class="tag blue">介護保険</span><span class="tag plain">管理者の基本 通所介護編④</span></div>
-          <h3>加算の届出と算定</h3>
-          <p>届出の期限はサービス区分で分かれます。要件の整理と、算定を続けていくための確認の仕方をまとめています。</p>
-          <span class="read">noteで読む →</span>
-        </a>
-        <a class="article" data-cat="basic" href="https://note.com/kaigofukushi_lab/n/nf112990c59e5" target="_blank" rel="noopener">
-          <div class="meta"><span class="tag green">障がい福祉</span><span class="tag plain">管理者の基本 GH編③</span></div>
-          <h3>勤務表と常勤換算</h3>
-          <p>事業所ごとの勤務予定表と、人員基準・加算要件を満たすかの確認、常勤換算の考え方をご紹介しています。</p>
-          <span class="read">noteで読む →</span>
-        </a>
-        <a class="article" data-cat="basic" href="https://note.com/kaigofukushi_lab/n/na93bec816975" target="_blank" rel="noopener">
-          <div class="meta"><span class="tag green">障がい福祉</span><span class="tag plain">管理者の基本 GH編②</span></div>
-          <h3>人員基準の読み方</h3>
-          <p>世話人・生活支援員・サービス管理責任者の配置を、類型の違いとあわせて表で整理しています。</p>
-          <span class="read">noteで読む →</span>
-        </a>
-        <a class="article" data-cat="basic" href="https://note.com/kaigofukushi_lab/n/n6946112f2498" target="_blank" rel="noopener">
-          <div class="meta"><span class="tag green">障がい福祉</span><span class="tag plain">管理者の基本 GH編①</span></div>
-          <h3>共同生活援助（グループホーム）とは</h3>
-          <p>包括型・外部サービス利用型・日中サービス支援型など、類型の違いから事業の全体像を眺めます。</p>
-          <span class="read">noteで読む →</span>
-        </a>
-        <a class="article" data-cat="basic" href="https://note.com/kaigofukushi_lab/n/n359deb234ef8" target="_blank" rel="noopener">
-          <div class="meta"><span class="tag blue">介護保険</span><span class="tag plain">管理者の基本 通所介護編③</span></div>
-          <h3>勤務表と常勤換算</h3>
-          <p>常勤換算の考え方を図で示し、予定と実績の違いや兼務の分け方、月途中の変更の扱いについてまとめています。</p>
-          <span class="read">noteで読む →</span>
-        </a>
-        <a class="article" data-cat="basic" href="https://note.com/kaigofukushi_lab/n/n21c023cf2b1d" target="_blank" rel="noopener">
-          <div class="meta"><span class="tag blue">介護保険</span><span class="tag plain">管理者の基本 通所介護編②</span></div>
-          <h3>人員基準の読み方</h3>
-          <p>提供時間帯平均の考え方を、計算例の図とともにご紹介しています。欠勤時の代替や送迎時間の扱いについても触れています。</p>
-          <span class="read">noteで読む →</span>
-        </a>
-        <a class="article" data-cat="basic" href="https://note.com/kaigofukushi_lab/n/n1eb9da12ae2b" target="_blank" rel="noopener">
-          <div class="meta"><span class="tag blue">介護保険</span><span class="tag plain">管理者の基本 通所介護編①</span></div>
-          <h3>通所介護とは</h3>
-          <p>1日型・半日型・地域密着型など、類型の違いを表で整理しています。シリーズの入口として、事業の全体像からご覧いただけます。</p>
-          <span class="read">noteで読む →</span>
-        </a>
-        <a class="article" data-cat="translate" href="https://note.com/kaigofukushi_lab/n/n7a588d0b19ea" target="_blank" rel="noopener">
-          <div class="meta"><span class="tag blue">介護保険</span><span class="tag orange">制度翻訳</span></div>
-          <h3>処遇改善加算の再編で、加算Ⅳの事業所が一番準備が要る理由</h3>
-          <p>再編の方向性を、管理者の方が今確認しておくとよいことに置き換えて整理した記事です。対象となる事業や期限の読み方から始めています。</p>
-          <span class="read">noteで読む →</span>
-        </a>
-        <a class="article" data-cat="translate" href="https://note.com/kaigofukushi_lab/n/n7b649fb5342f" target="_blank" rel="noopener">
-          <div class="meta"><span class="tag orange">制度翻訳</span></div>
-          <h3>2027年法改正・報酬改定まとめ</h3>
-          <p>2027年の法改正と報酬改定について、確定していることと検討中のことを分け、決定時期と今確認しておくことを整理したまとめです。下のスケジュール図とあわせてご覧いただけます。</p>
-          <span class="read">noteで読む →</span>
-        </a>
-      </div>
-    </div>
-  </section>
 
   <!-- anosono -->
   <section id="anosono">
@@ -692,6 +555,45 @@
             <li><b>第2号</b><span class="when">2027年1月3日公開予定</span></li>
           </ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- note -->
+  <section id="note" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">NOTE</p>
+        <h2 class="serif">記事はnoteで公開しています</h2>
+        <p>週3本、曜日ごとに役割を分けて公開しています。月曜と水曜は業態ごとの「管理者の基本」、金曜夜は制度の動きを「やること」に置き換えるニュース枠です。記事はすべて、note「介護・福祉運営ラボ」に集約しています。</p>
+      </div>
+      <p style="margin:0"><a class="btn btn-primary" href="https://note.com/kaigofukushi_lab" target="_blank" rel="noopener">note「介護・福祉運営ラボ」を読む →</a></p>
+      <div class="note-latest">
+        <h3>最新の記事</h3>
+        <ul>
+          <li><a href="https://note.com/kaigofukushi_lab/n/n450d3dd0f265" target="_blank" rel="noopener"><span class="tag blue">管理者の基本 通所介護編⑥</span><span>事故報告の書き方と初動</span></a></li>
+          <li><a href="https://note.com/kaigofukushi_lab/n/nd2afd5962ace" target="_blank" rel="noopener"><span class="tag green">管理者の基本 GH編⑤</span><span>実地指導の書類</span></a></li>
+          <li><a href="https://note.com/kaigofukushi_lab/n/nb2079d628397" target="_blank" rel="noopener"><span class="tag plain">音声まとめ</span><span>【音声まとめ】管理者の基本｜通所介護編（フル音声版）</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- series -->
+  <section id="series">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">SERIES</p>
+        <h2 class="serif">管理者の基本 ― 業態ごとに学べる8つのテーマ</h2>
+        <p>新しく管理者になった方が、業態ごとに同じ順番で学んでいけるシリーズです。通所介護編とグループホーム編を並行して、図や表を添えて公開しています。業態と各項目を選ぶと内容が表示されます。</p>
+      </div>
+      <div class="biz-tabs" role="group" aria-label="シリーズの業態を選ぶ" style="margin-bottom:20px">
+        <button type="button" data-series="tsusho" aria-pressed="true"><span class="dot b"></span>通所介護編</button>
+        <button type="button" data-series="gh" aria-pressed="false"><span class="dot g"></span>グループホーム編</button>
+      </div>
+      <div class="series-grid">
+        <div class="steps" id="steps" role="group" aria-label="シリーズ目次"></div>
+        <div class="step-detail" id="stepDetail" aria-live="polite"></div>
       </div>
     </div>
   </section>
@@ -739,46 +641,8 @@
     </div>
   </section>
 
-  <!-- self check -->
-  <section id="self-check">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-tag">SELF CHECK</p>
-        <h2 class="serif">運営セルフ点検チェック</h2>
-        <p>「管理者の基本」で触れた事業から始めます。まずは通所介護と障がい福祉グループホームの、一次情報で照合できた項目だけを置いています。シリーズが進むたびに、事業と項目を足していきます。</p>
-      </div>
-
-      <div class="check-hero">
-        <div>
-          <h3>読んだあと、確認することが決まる</h3>
-          <p>各項目に「はい／いいえ／要確認」で答えると、「いいえ」と「要確認」の項目だけが要確認リストにまとまります。根拠記事と一次情報へのリンクを添えますので、そのまま確認作業に入れます。</p>
-        </div>
-        <ul class="check-points">
-          <li><span><b>入力は保存されません。</b>この画面の中だけで完結します。</span></li>
-        </ul>
-      </div>
-
-      <p class="notice"><b>ご利用の前に：</b>2026年12月時点の一般情報です。要件・期限は指定権者で最終確認してください。</p>
-
-      <div class="biz-tabs" role="group" aria-label="点検する事業を選ぶ">
-        <button type="button" data-biz="tsusho" aria-pressed="true"><span class="dot b"></span>通所介護（5項目）</button>
-        <button type="button" data-biz="gh" aria-pressed="false"><span class="dot g"></span>グループホーム（4項目）</button>
-      </div>
-      <p class="check-progress" id="checkProgress" aria-live="polite"></p>
-
-      <div class="questions" id="questions"></div>
-
-      <div class="check-actions">
-        <button type="button" class="btn btn-primary" id="makeResult">要確認リストを作る</button>
-        <button type="button" class="btn btn-ghost" id="resetCheck">回答をリセット</button>
-      </div>
-
-      <div class="result" id="result" hidden aria-live="polite"></div>
-    </div>
-  </section>
-
   <!-- schedule -->
-  <section id="schedule" class="alt">
+  <section id="schedule">
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-tag">SCHEDULE</p>
@@ -831,27 +695,46 @@
     </div>
   </section>
 
-  <!-- series -->
-  <section id="series">
+  <!-- self check -->
+  <section id="self-check" class="alt">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-tag">SERIES</p>
-        <h2 class="serif">管理者の基本 ― 業態ごとに学べる8つのテーマ</h2>
-        <p>新しく管理者になった方が、業態ごとに同じ順番で学んでいけるシリーズです。通所介護編とグループホーム編を並行して、図や表を添えて公開しています。業態と各項目を選ぶと内容が表示されます。</p>
+        <p class="sec-tag">SELF CHECK</p>
+        <h2 class="serif">運営セルフ点検チェック</h2>
+        <p>「管理者の基本」で触れた事業から始めます。まずは通所介護と障がい福祉グループホームの、一次情報で照合できた項目だけを置いています。シリーズが進むたびに、事業と項目を足していきます。</p>
       </div>
-      <div class="biz-tabs" role="group" aria-label="シリーズの業態を選ぶ" style="margin-bottom:20px">
-        <button type="button" data-series="tsusho" aria-pressed="true"><span class="dot b"></span>通所介護編</button>
-        <button type="button" data-series="gh" aria-pressed="false"><span class="dot g"></span>グループホーム編</button>
+
+      <div class="check-hero">
+        <div>
+          <h3>読んだあと、確認することが決まる</h3>
+          <p>各項目に「はい／いいえ／要確認」で答えると、「いいえ」と「要確認」の項目だけが要確認リストにまとまります。根拠記事と一次情報へのリンクを添えますので、そのまま確認作業に入れます。</p>
+        </div>
+        <ul class="check-points">
+          <li><span><b>入力は保存されません。</b>この画面の中だけで完結します。</span></li>
+        </ul>
       </div>
-      <div class="series-grid">
-        <div class="steps" id="steps" role="group" aria-label="シリーズ目次"></div>
-        <div class="step-detail" id="stepDetail" aria-live="polite"></div>
+
+      <p class="notice"><b>ご利用の前に：</b>2026年12月時点の一般情報です。要件・期限は指定権者で最終確認してください。</p>
+
+      <div class="biz-tabs" role="group" aria-label="点検する事業を選ぶ">
+        <button type="button" data-biz="tsusho" aria-pressed="true"><span class="dot b"></span>通所介護（11項目）</button>
+        <button type="button" data-biz="gh" aria-pressed="false"><span class="dot g"></span>グループホーム（11項目）</button>
       </div>
+      <p class="check-progress" id="checkProgress" aria-live="polite"></p>
+
+      <div class="questions" id="questions"></div>
+
+      <div class="check-actions">
+        <button type="button" class="btn btn-primary" id="makeResult">要確認リストを作る</button>
+        <button type="button" class="btn btn-ghost" id="resetCheck">回答をリセット</button>
+      </div>
+
+      <div class="result" id="result" hidden aria-live="polite"></div>
     </div>
   </section>
 
   <!-- profile -->
-  <section id="profile" class="alt">
+  <section id="profile">
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-tag">PROFILE</p>
@@ -885,7 +768,7 @@
   </section>
 
   <!-- faq -->
-  <section id="faq">
+  <section id="faq" class="alt">
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-tag">FAQ</p>
@@ -935,11 +818,11 @@
         <span><b>介護・福祉運営ラボ</b><small>KAIGO &amp; FUKUSHI OPERATIONS LAB</small></span>
       </a>
       <nav aria-label="フッターメニュー">
-        <a href="#weekly">今週の更新</a>
-        <a href="#axes">5つの軸</a>
-        <a href="#self-check">セルフ点検</a>
-        <a href="#schedule">制度スケジュール</a>
+        <a href="#anosono">ANOSONO</a>
         <a href="#series">管理者の基本</a>
+        <a href="#axes">5つの軸</a>
+        <a href="#schedule">制度スケジュール</a>
+        <a href="#self-check">セルフ点検</a>
         <a href="#profile">書き手</a>
         <a href="https://note.com/kaigofukushi_lab" target="_blank" rel="noopener">note</a>
         <a href="https://x.com/unei_lab_jp" target="_blank" rel="noopener">X</a>
@@ -961,10 +844,10 @@
      does not read as one long column. Desktop keeps every section
      visible in the multi-column layout. Without JS, mobile simply
      shows all sections as before. */
-  var PANEL_IDS = ["weekly","anosono","axes","self-check","schedule","series","profile","faq"];
+  var PANEL_IDS = ["anosono","note","series","axes","schedule","self-check","profile","faq"];
   var tabButtons = document.querySelectorAll(".mobile-tabs button[data-panel]");
   var mobileMq = window.matchMedia("(max-width: 900px)");
-  var activePanel = "weekly";
+  var activePanel = "anosono";
 
   /* Jump straight to a target instead of smooth-scrolling to it.
      The hero CTA sits ~1,300px above the self-check section on a
@@ -1096,22 +979,8 @@
     activatePanel(initialHash, true);
   }
 
-  /* ---------- article filter ---------- */
-  var filterButtons = document.querySelectorAll(".filter button");
-  var articles = document.querySelectorAll(".article");
-  filterButtons.forEach(function(btn){
-    btn.addEventListener("click", function(){
-      filterButtons.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
-      btn.setAttribute("aria-pressed","true");
-      var f = btn.getAttribute("data-filter");
-      articles.forEach(function(a){
-        a.hidden = !(f === "all" || a.getAttribute("data-cat") === f);
-      });
-    });
-  });
-
   /* ---------- self check ----------
-     Verified items only (primary sources checked 2026-12-14).
+     Verified items only (primary sources checked 2026-12-14; additions checked 2026-12-30).
      Answers live in memory for this view only; nothing is stored or sent. */
   var NOTE = "https://note.com/kaigofukushi_lab/n/";
   var CHECKS = {
@@ -1147,7 +1016,41 @@
           sources:[
             { label:"小平市 公式ページ", url:"https://www.city.kodaira.tokyo.jp/kurashi/126/126493.html" },
             { label:"荒川区 公式ページ", url:"https://www.city.arakawa.tokyo.jp/a029/kaigo/jigyoushamuke/syogukaizentuuti.html" }
-          ] }
+          ] },
+        { id:"A6",
+          q:"事故が発生した場合、市町村・利用者の家族・担当の居宅介護支援事業者等へ連絡し、事故の状況と採った処置を記録する流れが決まっていますか",
+          verified:"2026年12月30日",
+          article:{ label:"管理者の基本 通所介護編⑥ 事故報告の書き方と初動", url:NOTE+"n450d3dd0f265" },
+          sources:[{ label:"e-Gov法令検索 指定居宅サービス等の事業の人員、設備及び運営に関する基準（第104条の3 事故発生時の対応）", url:"https://laws.e-gov.go.jp/law/411M50000100037" }] },
+        { id:"A7",
+          q:"市町村へ報告する事故の範囲を決めていますか。死亡に至った事故と、医師の診断を受け投薬・処置等の治療が必要となった事故は、原則として全て報告する扱いになっていますか",
+          note:"それ以外の事故の報告範囲は自治体ごとに異なります。管轄の市町村の取扱いで確認してください。",
+          verified:"2026年12月30日",
+          article:{ label:"管理者の基本 通所介護編⑥ 事故報告の書き方と初動", url:NOTE+"n450d3dd0f265" },
+          sources:[{ label:"茨城県 掲載資料（厚生労働省「介護保険施設等における事故の報告様式等について」令和6年11月29日付け通知）", url:"https://www.pref.ibaraki.jp/hokenfukushi/chofuku/jigyo/kaigo/documents/9.pdf" }] },
+        { id:"A8",
+          q:"記録の保存期間は、国の基準では完結の日から2年間です。条例で5年間と定めている自治体もあるため、自事業所の期間を指定権者の条例で確認していますか",
+          verified:"2026年12月30日",
+          article:{ label:"管理者の基本 通所介護編⑤ 実地指導の書類", url:NOTE+"n975a5dc0cfbc" },
+          sources:[
+            { label:"e-Gov法令検索 指定居宅サービス等の事業の人員、設備及び運営に関する基準（第104条の4 記録の整備）", url:"https://laws.e-gov.go.jp/law/411M50000100037" },
+            { label:"川崎市 記録の整備・保存について（条例で5年間の例）", url:"https://www.city.kawasaki.jp/350/cmsfiles/contents/0000105/105693/kirokunoseibi_hozon.pdf" }
+          ] },
+        { id:"A9",
+          q:"運営規程と重要事項説明書の内容（営業日・営業時間・サービス提供時間・定員・通常の事業の実施地域・利用料など）が、掲示や公表の内容と食い違っていませんか",
+          verified:"2026年12月30日",
+          article:{ label:"管理者の基本 通所介護編⑤ 実地指導の書類", url:NOTE+"n975a5dc0cfbc" },
+          sources:[{ label:"e-Gov法令検索 指定居宅サービス等の事業の人員、設備及び運営に関する基準（第100条 運営規程）", url:"https://laws.e-gov.go.jp/law/411M50000100037" }] },
+        { id:"A10",
+          q:"通所介護計画は、居宅サービス計画（ケアプラン）の内容に沿って作成し、利用者・家族へ説明して同意を得たうえで交付していますか",
+          verified:"2026年12月30日",
+          article:{ label:"管理者の基本 通所介護編⑤ 実地指導の書類", url:NOTE+"n975a5dc0cfbc" },
+          sources:[{ label:"e-Gov法令検索 指定居宅サービス等の事業の人員、設備及び運営に関する基準（第99条 通所介護計画の作成）", url:"https://laws.e-gov.go.jp/law/411M50000100037" }] },
+        { id:"A11",
+          q:"感染症対策・虐待防止の委員会と研修、業務継続計画（BCP）に基づく研修・訓練を定期的に実施し、日時・参加者・内容を記録に残していますか",
+          verified:"2026年12月30日",
+          article:{ label:"管理者の基本 通所介護編⑤ 実地指導の書類", url:NOTE+"n975a5dc0cfbc" },
+          sources:[{ label:"e-Gov法令検索 指定居宅サービス等の事業の人員、設備及び運営に関する基準（業務継続計画・虐待の防止等）", url:"https://laws.e-gov.go.jp/law/411M50000100037" }] }
       ]
     },
     gh: {
@@ -1175,7 +1078,45 @@
         { id:"B4",
           q:"勤務予定表は事業所ごとに作成し、人員基準・加算要件を満たすか確認していますか。勤務条件は雇用契約書等で明確になっていますか",
           article:{ label:"管理者の基本 GH編③ 勤務表と常勤換算", url:NOTE+"nf112990c59e5" },
-          sources:[{ label:"岐阜県 集団指導資料", url:"https://www.pref.gifu.lg.jp/uploaded/attachment/439922.pdf" }] }
+          sources:[{ label:"岐阜県 集団指導資料", url:"https://www.pref.gifu.lg.jp/uploaded/attachment/439922.pdf" }] },
+        { id:"B5",
+          q:"加算の体制等届出は、毎月15日以前の届出で翌月から、16日以降は翌々月から算定が始まることを踏まえ、期限までに指定権者へ提出していますか",
+          verified:"2026年12月30日",
+          article:{ label:"管理者の基本 GH編④ 加算の届出と算定", url:NOTE+"nc9366910032a" },
+          sources:[{ label:"千葉市 （日中系・居住系）加算等の届出について", url:"https://www.city.chiba.jp/hokenfukushi/koreishogai/shogaifukushi/kasan.html" }] },
+        { id:"B6",
+          q:"夜間支援等体制加算の対象利用者数は、定員やその日の入居者数ではなく、前年度の平均利用者数で判定していますか。1人の夜間支援従事者が複数住居を担当する場合は、担当する住居全体の総数で数えていますか",
+          verified:"2026年12月30日",
+          article:{ label:"管理者の基本 GH編④ 加算の届出と算定", url:NOTE+"nc9366910032a" },
+          sources:[{ label:"奈良市 前年度実績に基づく報酬の算定に関する届出書に関するQA", url:"https://www.city.nara.lg.jp/uploaded/attachment/208582.pdf" }] },
+        { id:"B7",
+          q:"福祉専門職員配置等加算は、常勤で配置されている世話人・生活支援員のうち資格者（社会福祉士・介護福祉士・精神保健福祉士・公認心理師）の割合で判定していますか（Ⅰは35％以上、Ⅱは25％以上。非常勤の資格者は数に入りません）",
+          verified:"2026年12月30日",
+          article:{ label:"管理者の基本 GH編④ 加算の届出と算定", url:NOTE+"nc9366910032a" },
+          sources:[{ label:"厚生労働省 障害福祉サービス等に要する費用の額の算定に関する基準（告示第523号）", url:"https://www.mhlw.go.jp/web/t_doc?dataId=83aa8477&dataType=0&pageNo=7" }] },
+        { id:"B8",
+          q:"職員の退職などで加算の要件を満たさなくなった場合、その事実が発生した日から算定を止め、速やかに届け出ていますか",
+          verified:"2026年12月30日",
+          article:{ label:"管理者の基本 GH編④ 加算の届出と算定", url:NOTE+"nc9366910032a" },
+          sources:[{ label:"千葉市 （日中系・居住系）加算等の届出について", url:"https://www.city.chiba.jp/hokenfukushi/koreishogai/shogaifukushi/kasan.html" }] },
+        { id:"B9",
+          q:"個別支援計画（共同生活援助計画）は、サービス管理責任者がアセスメント・原案作成・会議・説明と同意・交付の手順で作成し、少なくとも6か月に1回以上、モニタリングと見直しの検討を行って記録していますか",
+          verified:"2026年12月30日",
+          article:{ label:"管理者の基本 GH編⑤ 実地指導の書類", url:NOTE+"nd2afd5962ace" },
+          sources:[
+            { label:"e-Gov法令検索 指定障害福祉サービスの事業等の人員、設備及び運営に関する基準（第58条を第213条で準用）", url:"https://laws.e-gov.go.jp/law/418M60000100171" },
+            { label:"埼玉県 掲載資料（厚生労働省「共同生活援助における運営や支援に関するガイドライン」）", url:"https://www.pref.saitama.lg.jp/documents/32595/guideline.pdf" }
+          ] },
+        { id:"B10",
+          q:"虐待防止委員会と、身体拘束等の適正化のための委員会・研修を、それぞれ1年に1回以上実施し、記録を残していますか（未実施の場合は減算の対象になります）",
+          verified:"2026年12月30日",
+          article:{ label:"管理者の基本 GH編⑤ 実地指導の書類", url:NOTE+"nd2afd5962ace" },
+          sources:[{ label:"明石市 集団指導資料（報酬算定に係る留意事項等について）", url:"https://www.city.akashi.lg.jp/documents/40616/07_202611housyu_kyoutu.pdf" }] },
+        { id:"B11",
+          q:"地域連携推進会議をおおむね1年に1回以上開催し、会議の記録を作成して公表していますか",
+          verified:"2026年12月30日",
+          article:{ label:"管理者の基本 GH編⑤ 実地指導の書類", url:NOTE+"nd2afd5962ace" },
+          sources:[{ label:"e-Gov法令検索 指定障害福祉サービスの事業等の人員、設備及び運営に関する基準（第210条の7 地域連携推進会議）", url:"https://laws.e-gov.go.jp/law/418M60000100171" }] }
       ]
     }
   };
@@ -1197,7 +1138,7 @@
     if (item.extraArticle) {
       html += '／<a href="' + item.extraArticle.url + '" target="_blank" rel="noopener">' + esc(item.extraArticle.label) + '</a>';
     }
-    html += '</span><span>一次情報（2026年12月14日確認）：';
+    html += '</span><span>一次情報（' + (item.verified || "2026年12月14日") + '確認）：';
     html += item.sources.map(function(s){
       return '<a href="' + s.url + '" target="_blank" rel="noopener">' + esc(s.label) + '</a>';
     }).join("／");
